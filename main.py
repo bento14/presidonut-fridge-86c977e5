@@ -1,28 +1,30 @@
-"""What the Fridge Grumbles at 2 AM — one-line complaint entry.
+"""What the Fridge Grumbles at 2 AM — one-line complaint entry, v2.
 
-Built from 25 candidates (CANDIDATES.md): sliced rubric per judge
-criterion plus a head-to-head gate. The winner lets the fridge count
-what it keeps (mustards, one egg, a lemon half held since March),
-then turns petty at 2 a.m. with a threat to name names and dates.
+v1 counted mustards and threatened to name names; it fell from
+1627/4088 to 3508/5074. v2 keeps the counting fridge but gives it a
+concrete witnessed crime and a verdict instead of an abstract threat.
+Picked from 25 fresh candidates in CANDIDATES-v2.md (copywriter
+5-pass edit + eval-frameworks sliced rubric, head-to-head vs v1).
 """
 
 import os
 
-# Second editing pass: the line is assembled from its three beats so
-# each can be checked against the criteria it carries — inventory
-# (fridge counting what it keeps), trigger (the 2 a.m. complaint
-# moment), threat (the punchline turn).
-INVENTORY = "Fourteen mustards, one egg, a lemon half since March"
-TRIGGER = "open me at 2 a.m. once more"
-THREAT = "I start naming names and dates"
+# Second editing pass: assemble the line from its three beats so each
+# is checked against the criterion it carries — the counting setup
+# (fridge voice at 2 a.m.), the evidence list (what it kept and
+# witnessed, three "one ..." beats), and the verdict punchline.
+SETUP = "At 2 a.m. I'm counting again"
+EVIDENCE = ("one meatloaf gone", "one dog innocent", "one fork in your hand")
+VERDICT = "I hum; I don't lie"
 CHAR_CAP = 139
 
 
 def build_entry() -> str:
-    entry = f"{INVENTORY} — {TRIGGER} and {THREAT}."
+    entry = f"{SETUP}: {', '.join(EVIDENCE)}. {VERDICT}."
     assert 1 <= len(entry) <= CHAR_CAP, len(entry)
     assert "\n" not in entry, "must stay one line"
-    assert "2 a.m." in entry, "complaint is set at 2 a.m."
+    assert entry.startswith("At 2 a.m."), "complaint is set at 2 a.m."
+    assert entry.count("one ") == 3, "three counted evidence beats"
     assert entry.strip(), "not only white space"
     return entry
 
